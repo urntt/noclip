@@ -50,6 +50,12 @@ fabricApi {
 	}
 }
 
+// Headless test machines render with Mesa's lavapipe, a CPU device that the game's Vulkan backend skips unless this
+// property is set. Only the client game test run allows it, so a development client keeps using a real GPU.
+loom.runs.matching { it.name == "clientGameTest" }.configureEach {
+	vmArg "-Drenderpearl.vulkan.allowcpudevice=true"
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -62,7 +68,7 @@ dependencies {
 
 	// OneConfig is optional: compile against the parts of its API that the integration uses.
 	// Its many transitive dependencies are only needed at runtime, where OneConfig provides them.
-	["config", "config-impl", "poly-compose", "ui"].each { module ->
+	["config", "config-impl", "ui"].each { module ->
 		clientCompileOnly("org.polyfrost.oneconfig:${module}:${project.oneconfig_version}") {
 			transitive = false
 		}

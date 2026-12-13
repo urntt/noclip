@@ -102,7 +102,8 @@ The mod version itself follows [Semantic Versioning](https://semver.org/); the `
 - Collision checks call `LocalPlayer.move` on the client thread and read the position right away, so they measure the client's own collision handling independently of when the server sets the player back. Checks that need the jump or sneak key set the player's movement input around that call.
 - Run the client game tests three times: without extra mods, with `-PwithLithium`, and with `-PoneConfigRuntime=true`, which also checks OneConfig mode; CI does all three.
 - The dedicated server needs `eula = true` in the `configureTests` block of `build.gradle`; it accepts the Minecraft EULA only for that local test server.
-- After porting to a new Minecraft version, run the client game tests. A successful build does not prove that the mixins still have the intended effect.
+- Headless machines render with Mesa's lavapipe, a CPU device the game's Vulkan backend skips unless `renderpearl.vulkan.allowcpudevice` is set. `build.gradle` sets it for the client game test run only, so a development client keeps using a real GPU.
+- After porting to a new Minecraft version, compare the methods the mixins inject into with the previous version's (the fabric-client-mod skill's `method-diff.py`) and run the client game tests. A successful build does not prove that the mixins still have the intended effect.
 - `README.md` describes how to run them, including on a headless machine.
 
 ### CI, releases, and changelog
