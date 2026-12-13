@@ -23,7 +23,7 @@
 	"options.noclip.mode.custom": "Custom",
 	"options.noclip.mode.custom.description": "The settings below apply.",
 	"options.noclip.mode.oneconfig": "OneConfig",
-	"options.noclip.mode.oneconfig.description": "The settings are managed in OneConfig, and the toggle keys change them there. There, noclip is off until you turn it on with the mod's toggle, and then applies in singleplayer and on every server; use OneConfig profiles to change the settings for a server. The settings below show what OneConfig applies and cannot be changed here.",
+	"options.noclip.mode.oneconfig.description": "OneConfig manages the settings, and the toggle keys change them there. Noclip is off until you turn on its toggle in OneConfig, then applies in singleplayer and on every server; OneConfig profiles can vary the settings per server. The settings below show what OneConfig applies.",
 	"options.noclip.mode.oneconfig.missing": "OneConfig mode is selected, but OneConfig is not installed, so the settings below apply.",
 	"options.noclip.open_oneconfig": "Open in OneConfig",
 	"options.noclip.section.current": "Current State",

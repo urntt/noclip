@@ -110,7 +110,7 @@ Build the mod:
 
 The jar is written to `build/libs/`.
 
-Run the client game tests, which start Minecraft and check every collision type, the axes and options, the key bindings, the configuration modes and settings screens, the reset rules, the multiplayer modes on a local dedicated server, and the saved configuration:
+Run the client game tests, which start Minecraft and check every collision type, the axes and options, the key bindings, the configuration modes and settings screens, that every tooltip fits on the screen, the reset rules, the multiplayer modes on a local dedicated server, and the saved configuration:
 
 ```bash
 ./gradlew runClientGameTest

@@ -12,6 +12,9 @@
 			"com.urntt.noclip.gametest.NoClipMultiplayerGameTest"
 		]
 	},
+	"mixins": [
+		"noclip.gametest.mixins.json"
+	],
 	"depends": {
 		"noclip": "*"
 	}

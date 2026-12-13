@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - In OneConfig mode, the toggle keys now update the mod's card in OneConfig's mod list and the switches on its OneConfig page right away. Before, they kept showing the old state until the game restarted.
+- The description of OneConfig mode on the mode button no longer runs off the top of the screen in the smallest game window.
 
 ## [1.2.0+26.3] - 2026-11-26
 
