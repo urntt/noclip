@@ -122,7 +122,7 @@ Run them again with Lithium loaded in the development client, the version set by
 ./gradlew runClientGameTest -PwithLithium
 ```
 
-Run them again with OneConfig and its dependencies (Fabric Language Kotlin and PolyCompose) loaded in the development client, which also checks OneConfig mode. Their Modrinth version ids are set next to `oneconfig_version` in `gradle.properties`:
+Run them again with OneConfig and its dependencies (Fabric Language Kotlin and PolyCompose) loaded in the development client, which also checks OneConfig mode, OneConfig's file, and that the mod's card and page in OneConfig follow the toggle keys. Their Modrinth version ids are set next to `oneconfig_version` in `gradle.properties`:
 
 ```bash
 ./gradlew runClientGameTest -PoneConfigRuntime=true

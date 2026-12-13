@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Update to Minecraft 26.4.
 
+### Fixed
+
+- In OneConfig mode, the toggle keys now update the mod's card in OneConfig's mod list and the switches on its OneConfig page right away. Before, they kept showing the old state until the game restarted.
+
 ## [1.2.0+26.3] - 2026-11-26
 
 ### Added

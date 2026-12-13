@@ -1,6 +1,7 @@
 package com.urntt.noclip.compat.oneconfig;
 
 import com.urntt.noclip.NoClipClient;
+import com.urntt.noclip.compat.OneConfigBridge;
 import com.urntt.noclip.config.EditableSettings;
 import com.urntt.noclip.config.NoClipValues;
 import com.urntt.noclip.config.SceneRules;
@@ -18,16 +19,13 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Switch;
  * server. Titles, descriptions, and subcategories are the mod's translation keys, which OneConfig translates.
  */
 public final class NoClipOneConfig extends Config implements EditableSettings {
-	/**
-	 * OneConfig keeps its files in the same config directory as the mod's own {@code noclip.json} and watches them
-	 * for changes, so its file needs a name of its own.
-	 */
-	private static final String FILE_NAME = NoClipClient.MOD_ID + "-oneconfig.json";
-
 	/** The mod icon, as named in {@code fabric.mod.json}, as a resource path for OneConfig's mod card. */
 	private static final String ICON_PATH = "/assets/" + NoClipClient.MOD_ID + "/icon.png";
 
-	/** The toggle on the mod's OneConfig card, which is the main toggle. */
+	/**
+	 * The toggle on the mod's OneConfig card, which is the main toggle. Each field's name is its property id in
+	 * {@link OneConfigBridge#property}.
+	 */
 	@MasterToggle
 	public boolean enabled = NoClipValues.ONECONFIG_DEFAULTS.get(Toggle.ENABLED);
 
@@ -104,7 +102,7 @@ public final class NoClipOneConfig extends Config implements EditableSettings {
 	public boolean clearView = NoClipValues.ONECONFIG_DEFAULTS.get(Toggle.CLEAR_VIEW);
 
 	public NoClipOneConfig() {
-		super(FILE_NAME, ICON_PATH, NoClipClient.MOD_ID, Category.UTILITY);
+		super(OneConfigBridge.CONFIG_FILE_NAME, ICON_PATH, NoClipClient.MOD_ID, Category.UTILITY);
 	}
 
 	@Override
@@ -126,23 +124,13 @@ public final class NoClipOneConfig extends Config implements EditableSettings {
 		};
 	}
 
+	/**
+	 * Changes a setting through its OneConfig property rather than its field: OneConfig's mod card and the switches
+	 * on the mod's page only follow the property. The property does not write OneConfig's file, so save it as well.
+	 */
 	@Override
 	public void set(final Toggle toggle, final boolean value) {
-		switch (toggle) {
-			case ENABLED -> this.enabled = value;
-			case AXIS_X -> this.axisX = value;
-			case AXIS_Y -> this.axisY = value;
-			case AXIS_Z -> this.axisZ = value;
-			case JUMP_UP -> this.jumpUp = value;
-			case SNEAK_DOWN -> this.sneakDown = value;
-			case BLOCKS -> this.blocks = value;
-			case FLUIDS -> this.fluids = value;
-			case WORLD_BORDER -> this.worldBorder = value;
-			case SLOWING_BLOCKS -> this.slowingBlocks = value;
-			case ENTITIES -> this.entities = value;
-			case ONLY_WHILE_FLYING -> this.onlyWhileFlying = value;
-			case CLEAR_VIEW -> this.clearView = value;
-		}
+		this.getTree().getProp(OneConfigBridge.property(toggle)).setAs(value);
 		this.save();
 	}
 

@@ -73,6 +73,10 @@ dependencies {
 			transitive = false
 		}
 	}
+	// The OneConfig checks of the client game tests open OneConfig's mod list through its UI module.
+	gametestCompileOnly("org.polyfrost.oneconfig:ui:${project.oneconfig_version}") {
+		transitive = false
+	}
 
 	// With -PoneConfigRuntime=true, the development client and the client game tests run with OneConfig installed.
 	if (providers.gradleProperty("oneConfigRuntime").map { it.toBoolean() }.getOrElse(false)) {

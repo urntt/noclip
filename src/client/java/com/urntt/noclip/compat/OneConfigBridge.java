@@ -1,6 +1,8 @@
 package com.urntt.noclip.compat;
 
+import com.urntt.noclip.NoClipClient;
 import com.urntt.noclip.config.EditableSettings;
+import com.urntt.noclip.config.Toggle;
 import java.util.Optional;
 import java.util.function.Supplier;
 import org.jspecify.annotations.Nullable;
@@ -13,6 +15,12 @@ import org.jspecify.annotations.Nullable;
 public final class OneConfigBridge {
 	/** OneConfig's mod id. */
 	public static final String MOD_ID = "oneconfig";
+
+	/**
+	 * The name of OneConfig's file for this mod. OneConfig keeps its files in the same config directory as the mod's
+	 * own {@code noclip.json} and watches them for changes, so it needs a name of its own.
+	 */
+	public static final String CONFIG_FILE_NAME = NoClipClient.MOD_ID + "-oneconfig.json";
 
 	private static @Nullable Supplier<EditableSettings> settings;
 	private static @Nullable Runnable openOneConfig;
@@ -39,6 +47,28 @@ public final class OneConfigBridge {
 	/** The settings OneConfig holds, if it is available. */
 	public static Optional<EditableSettings> settings() {
 		return settings != null ? Optional.of(settings.get()) : Optional.empty();
+	}
+
+	/**
+	 * The id of the OneConfig property that holds {@code toggle}. OneConfig names each property after its field, and
+	 * the id is also the setting's key in OneConfig's file.
+	 */
+	public static String property(final Toggle toggle) {
+		return switch (toggle) {
+			case ENABLED -> "enabled";
+			case AXIS_X -> "axisX";
+			case AXIS_Y -> "axisY";
+			case AXIS_Z -> "axisZ";
+			case JUMP_UP -> "jumpUp";
+			case SNEAK_DOWN -> "sneakDown";
+			case BLOCKS -> "blocks";
+			case FLUIDS -> "fluids";
+			case WORLD_BORDER -> "worldBorder";
+			case SLOWING_BLOCKS -> "slowingBlocks";
+			case ENTITIES -> "entities";
+			case ONLY_WHILE_FLYING -> "onlyWhileFlying";
+			case CLEAR_VIEW -> "clearView";
+		};
 	}
 
 	/** Opens OneConfig's screen on this mod's page, if OneConfig is available. */
